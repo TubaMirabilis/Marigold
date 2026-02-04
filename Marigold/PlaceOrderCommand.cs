@@ -18,6 +18,9 @@ public sealed class PlaceOrderCommand : AsyncCommand<PlaceOrderCommand.Settings>
         [CommandOption("-t|--asset-type <ASSET_TYPE>")]
         [Description("The type of asset to trade (e.g., Stock, Bond).")]
         public AssetType AssetType { get; set; }
+        [CommandOption("-d|--buy-sell <BUY_SELL>")]
+        [Description("Indicates whether to buy or sell the asset.")]
+        public OrderDirection BuySell { get; set; }
         [CommandOption("-p|--order-price <ORDER_PRICE>")]
         [Description("The price at which to place the order. Not required for market orders.")]
         public decimal? OrderPrice { get; set; }
@@ -62,6 +65,7 @@ public sealed class PlaceOrderCommand : AsyncCommand<PlaceOrderCommand.Settings>
             Uic = settings.Uic,
             AssetType = settings.AssetType.ToString(),
             Amount = settings.Amount,
+            BuySell = settings.BuySell.ToString(),
             OrderType = settings.OrderType.ToString(),
             OrderPrice = settings.OrderPrice,
             StopLimitPrice = settings.StopLimitPrice,

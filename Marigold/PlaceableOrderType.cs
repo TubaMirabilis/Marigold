@@ -4,6 +4,5 @@ public enum PlaceableOrderType
 {
     Limit,
     Market,
-    Stop,
-    StopLimit
+    Stop
 }
