@@ -46,19 +46,9 @@ public sealed class PlaceOrderCommand : AsyncCommand<PlaceOrderCommand.Settings>
             AnsiConsole.MarkupLine("[bold red]Error:[/] UIC must be a positive integer.");
             return 1;
         }
-        var token = Environment.GetEnvironmentVariable("MG_SaxoToken");
-        if (string.IsNullOrWhiteSpace(token))
-        {
-            AnsiConsole.MarkupLine("[bold red]Error:[/] Saxo Bank API token not found. Please set the MG_SaxoToken environment variable.");
-            return 1;
-        }
         using var client = new HttpClient
         {
-            BaseAddress = new Uri("https://gateway.saxobank.com/sim/openapi"),
-            DefaultRequestHeaders =
-            {
-                Authorization = new AuthenticationHeaderValue("Bearer", token)
-            }
+            BaseAddress = new Uri("https://gateway.saxobank.com/sim/openapi")
         };
         var orderRequest = new PlaceOrderRequest
         {
