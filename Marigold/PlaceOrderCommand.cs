@@ -36,6 +36,11 @@ public sealed class PlaceOrderCommand : AsyncCommand<PlaceOrderCommand.Settings>
     }
     public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
+        if (settings.OrderType == PlaceableOrderType.Market && settings.OrderPrice.HasValue)
+        {
+            AnsiConsole.MarkupLine("[bold red]Error:[/] Market orders cannot have a specified price.");
+            return 1;
+        }
         if (settings.Amount <= 0)
         {
             AnsiConsole.MarkupLine("[bold red]Error:[/] Amount must be greater than zero.");
@@ -66,7 +71,7 @@ public sealed class PlaceOrderCommand : AsyncCommand<PlaceOrderCommand.Settings>
         {
             var errorResponse = await response.Content.ReadFromJsonAsync<JsonDocument>(cancellationToken: cancellationToken);
             var errorMessage = errorResponse?.RootElement.GetProperty("Message").GetString();
-            AnsiConsole.MarkupLine($"[bold red]Error placing order:[/] {errorMessage}");
+            AnsiConsole.MarkupLine($"[bold red]Error placing order:[/] {errorMessage} (Status Code: {response.StatusCode})");
             return 1;
         }
         var jsonResponse = await response.Content.ReadFromJsonAsync<JsonDocument>(cancellationToken: cancellationToken);

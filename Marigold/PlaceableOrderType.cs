@@ -2,7 +2,5 @@ namespace Marigold;
 
 public enum PlaceableOrderType
 {
-    Limit,
-    Market,
-    Stop
+    Market
 }
